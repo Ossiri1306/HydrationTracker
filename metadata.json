@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Hydration Tracker",
+  "description": "Une application de suivi d\u0027hydratation élégante avec un thème sombre \u0027Dark Water\u0027.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
