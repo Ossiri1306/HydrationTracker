@@ -105,7 +105,7 @@ fun HydrationScreen(viewModel: HydrationViewModel) {
                     letterSpacing = (-0.5).sp,
                     color = MaterialTheme.colorScheme.onBackground
                 )
-                
+
                 // Sleek settings icon mockup
                 Box(
                     modifier = Modifier
@@ -275,7 +275,7 @@ fun HydrationScreen(viewModel: HydrationViewModel) {
                         letterSpacing = 1.5.sp,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    
+
                     Text(
                         text = "Voir tout",
                         fontSize = 11.sp,
@@ -541,11 +541,11 @@ fun SleekNavigationBar() {
 }
 
 // Inline helper extension for simple visual opacity (similar to Tailwind opacities)
-fun Modifier.opacityMock(alpha: Float): Modifier = this.background(Color.Transparent).graphicsLayerMock(alpha)
+fun Modifier.opacityMock(alpha: Float): Modifier = this.graphicsLayerMock(alpha)
 
-fun Modifier.graphicsLayerMock(alpha: Float): Modifier = this.then(
-    graphicsLayer(alpha = alpha)
-)
+fun Modifier.graphicsLayerMock(alpha: Float): Modifier = this.graphicsLayer {
+    this.alpha = alpha
+}
 
 @Composable
 fun WaterWaveBackground(
