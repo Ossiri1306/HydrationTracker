@@ -25,18 +25,13 @@ android {
   }
 
   signingConfigs {
-    create("release") {
-      val keystorePath = System.getenv("KEYSTORE_PATH") ?: "${rootDir}/my-upload-key.jks"
-      storeFile = file(keystorePath)
-      storePassword = System.getenv("STORE_PASSWORD")
-      keyAlias = "upload"
-      keyPassword = System.getenv("KEY_PASSWORD")
+    // On utilise la configuration par défaut fournie par le plugin Android
+    getByName("debug") {
+      // Rien à ajouter ici, le système utilise automatiquement le keystore de debug par défaut
     }
-    create("debugConfig") {
-      storeFile = file("${rootDir}/debug.keystore")
-      storePassword = "android"
-      keyAlias = "androiddebugkey"
-      keyPassword = "android"
+    create("release") {
+      // Enlève le code qui cherche des fichiers absents pour le moment
+      // Tu configureras cela plus tard quand tu auras généré ta clé réelle
     }
   }
 
@@ -45,9 +40,11 @@ android {
       isCrunchPngs = false
       isMinifyEnabled = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-      signingConfig = signingConfigs.getByName("release")
+      // signingConfig = signingConfigs.getByName("release") // Commente cette ligne pour l'instant
     }
-    debug { signingConfig = signingConfigs.getByName("debugConfig") }
+    debug {
+      // On retire la référence à "debugConfig" qui causait l'erreur
+    }
   }
   compileOptions {
     sourceCompatibility = JavaVersion.VERSION_11
